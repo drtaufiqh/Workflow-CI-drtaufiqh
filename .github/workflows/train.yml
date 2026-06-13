@@ -28,4 +28,4 @@ jobs:
       - name: Run Training
         run: |
           cd MLProject
-          python modelling.py
+          mlflow run . --env-manager=local
