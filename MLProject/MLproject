@@ -1,0 +1,5 @@
+name: air-quality-project
+
+entry_points:
+  main:
+    command: "python modelling.py"

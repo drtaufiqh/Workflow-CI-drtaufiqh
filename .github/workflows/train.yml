@@ -1,0 +1,31 @@
+name: Train Model
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  train:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: |
+          pip install pandas
+          pip install numpy
+          pip install scikit-learn
+          pip install mlflow==2.19.0
+
+      - name: Run Training
+        run: |
+          cd MLProject
+          python modelling.py
